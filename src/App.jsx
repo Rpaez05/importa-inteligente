@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { supabase } from "./supabaseClient.js";
+import { supabase } from "./supabaseClient.js";import MarketModuleReal from "./MarketModule.jsx";
 
 const C = { navy: "#0D1B2A", teal: "#00C9A7", amber: "#F5A623", slate: "#1E2F45", ghost: "#F0F4F8", muted: "#8CA3B8", red: "#FF5C5C", card: "#162233", border: "#1E3A52" };
 const S = {
@@ -19,6 +19,7 @@ const S = {
 const num = (x) => { const n = parseFloat(String(x).replace(",", ".")); return isNaN(n) ? 0 : n; };
 const money = (n) => "$" + (isNaN(n) ? "0.00" : n.toFixed(2));
 const cleanDecimal = (val) => {
+  
   let s = String(val).replace(",", ".").replace(/[^0-9.]/g, "");
   const parts = s.split(".");
   if (parts.length > 2) s = parts[0] + "." + parts.slice(1).join("");
@@ -404,7 +405,7 @@ export default function App() {
         </nav>
       </header>
       <main style={S.wrap}>
-        {tab === "market" && <MarketModule onSave={save} />}
+        {tab === "market" && <MarketModuleReal onSave={save} />}
         {tab === "calc" && <CalcModule v={calcV} setV={setCalcV} onSave={save} />}
         {tab === "compare" && <CompareModule suppliers={suppliers} setSuppliers={setSuppliers} onSave={save} />}
         {tab === "tracking" && <TrackingModule onSave={save} />}
